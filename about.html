@@ -1303,7 +1303,8 @@ button {
 
     <button class="dropdown-toggle"
             type="button"
-            aria-expanded="false">
+            aria-expanded="false"
+            aria-controls="products-menu">
 
         Products
 
@@ -1990,6 +1991,8 @@ button {
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const productsDropdown = document.querySelector(".nav-dropdown");
+const productsToggle = document.querySelector(".dropdown-toggle");
 
 menuToggle.addEventListener("click", () => {
 
@@ -2000,15 +2003,37 @@ menuToggle.addEventListener("click", () => {
 
 });
 
+productsToggle.addEventListener("click", () => {
+
+    const isOpen = productsDropdown.classList.toggle("open");
+    productsToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
 navLinks.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
 
         navLinks.classList.remove("open");
+        productsDropdown.classList.remove("open");
+        productsToggle.setAttribute("aria-expanded", "false");
         menuToggle.textContent = "☰";
         menuToggle.setAttribute("aria-expanded", "false");
 
     });
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        productsDropdown.classList.remove("open");
+        productsToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        productsToggle.focus();
+    }
 
 });
 
