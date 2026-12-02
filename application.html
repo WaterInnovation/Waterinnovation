@@ -78,14 +78,16 @@
     h1 em { color: var(--blue); font-style: normal; }
     .hero-copy > p { max-width: 600px; margin: 0; color: #586b85; font-size: clamp(1rem, 1.5vw, 1.13rem); }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 28px; }
-    .hero-visual { position: relative; min-height: 360px; display: grid; place-items: center; }
+    .hero-visual { position: relative; min-height: 360px; display: grid; place-items: center; perspective: 1000px; isolation: isolate; }
+    .hero-visual::before { position: absolute; z-index: -1; width: min(80%, 300px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(91,177,218,.22), rgba(91,177,218,0) 69%); content: ""; }
     .hero-orbit { position: absolute; width: min(100%, 350px); aspect-ratio: 1; border: 1px solid rgba(36,72,159,.12); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.92) 0 38%, rgba(255,255,255,.42) 39% 60%, transparent 61%); box-shadow: 0 0 0 34px rgba(36,72,159,.025), 0 0 0 68px rgba(36,72,159,.018); }
-    .hero-orbit svg { position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); color: var(--blue); }
-    .orbit-chip { position: absolute; display: flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #e6edf5; border-radius: 14px; background: white; box-shadow: 0 12px 32px rgba(23,47,105,.09); color: #405675; font-size: .75rem; font-weight: 700; }
+    .hero-orbit svg { position: absolute; top: 50%; left: 50%; width: min(82%, 285px); height: auto; overflow: visible; transform: translate(-50%, -50%) rotateY(-10deg) rotateZ(-3deg); filter: drop-shadow(0 22px 18px rgba(23,47,105,.18)); animation: pump-float 6s ease-in-out infinite; }
+    .orbit-chip { position: absolute; display: flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #e6edf5; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 12px 32px rgba(23,47,105,.09); color: #405675; font-size: .75rem; font-weight: 700; transform: translateZ(24px); }
     .orbit-chip svg { width: 20px; color: var(--blue); }
     .orbit-chip.one { top: 24px; right: 0; }
     .orbit-chip.two { bottom: 42px; left: -5px; }
     .orbit-chip.three { right: 2px; bottom: 8px; }
+    @keyframes pump-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
     .quick-nav { position: relative; z-index: 2; border-block: 1px solid var(--line); background: white; }
     .quick-nav-inner { display: flex; align-items: center; justify-content: center; gap: 12px; padding-block: 15px; }
@@ -117,13 +119,21 @@
     .demand-copy > p { margin: 0; color: var(--muted); font-size: .91rem; }
     .demand-copy .demand-note { margin-top: 14px; color: #718198; font-size: .76rem; }
     .demand-visual { display: grid; grid-template-columns: 1fr; align-items: center; gap: 24px; }
-    .pie-scene { display: grid; min-height: 290px; place-items: center; perspective: 900px; }
-    .pie-chart { position: relative; width: min(100%, 260px); aspect-ratio: 1; justify-self: center; border: 7px solid white; border-radius: 50%; background: conic-gradient(from -90deg, #24489f 0% 24%, #48a9d2 24% 47%, #36a69d 47% 66%, #f0ad4e 66% 80%, #8669c4 80% 92%, #e17c55 92% 100%); box-shadow: 0 14px 36px rgba(23,47,105,.15); transform: rotateX(56deg) rotateZ(-22deg); transform-style: preserve-3d; }
+    .pie-scene { position: relative; display: grid; min-height: 310px; place-items: center; perspective: 900px; isolation: isolate; }
+    .pie-scene::before { position: absolute; z-index: -2; width: min(76%, 270px); aspect-ratio: 1; border: 1px solid rgba(77,145,194,.17); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.96) 0 34%, rgba(222,239,250,.55) 35% 64%, rgba(222,239,250,0) 65%); box-shadow: 0 0 0 20px rgba(36,72,159,.025), 0 0 0 42px rgba(36,72,159,.018); content: ""; }
+    .pie-scene::after { position: absolute; z-index: -1; width: min(66%, 220px); aspect-ratio: 1; border: 1px dashed rgba(36,72,159,.19); border-radius: 50%; content: ""; transform: rotateX(62deg) rotateZ(-18deg); }
+    .pie-chart { position: relative; z-index: 1; width: min(100%, 250px); aspect-ratio: 1; justify-self: center; border: 7px solid white; border-radius: 50%; background: conic-gradient(from -90deg, #24489f 0% 24%, #48a9d2 24% 47%, #36a69d 47% 66%, #f0ad4e 66% 80%, #8669c4 80% 92%, #e17c55 92% 100%); box-shadow: 0 14px 36px rgba(23,47,105,.15); transform: rotateX(56deg) rotateZ(-22deg); transform-style: preserve-3d; animation: chart-float 7s ease-in-out infinite; }
     .pie-chart::before { position: absolute; z-index: -1; inset: 0; border: 7px solid #dce5ef; border-radius: 50%; background: inherit; content: ""; filter: brightness(.58) saturate(.9); transform: translateY(24px); }
-    .demand-legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .demand-legend li { display: grid; grid-template-columns: 13px 1fr auto; align-items: center; gap: 10px; color: #425875; font-size: .8rem; }
-    .legend-swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--slice-color); }
-    .demand-value { color: var(--ink); font-size: .79rem; font-weight: 800; white-space: nowrap; }
+    @keyframes chart-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    .fit-callout { position: absolute; z-index: 2; display: grid; gap: 1px; min-width: 128px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 13px; background: rgba(255,255,255,.92); box-shadow: 0 10px 24px rgba(23,47,105,.12); color: var(--ink); backdrop-filter: blur(8px); }
+    .fit-callout strong { font: 800 .72rem "Manrope", sans-serif; }
+    .fit-callout span { color: var(--muted); font-size: .62rem; }
+    .fit-callout-top { top: 13px; right: 0; }
+    .fit-callout-bottom { bottom: 8px; left: 0; }
+    .demand-legend { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .demand-legend li { display: grid; grid-template-columns: 13px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(223,232,242,.85); border-radius: 11px; background: rgba(255,255,255,.72); color: #425875; font-size: .8rem; }
+    .legend-swatch { width: 12px; height: 12px; border: 1px solid rgba(23,47,105,.08); border-radius: 4px; background: var(--slice-color); box-shadow: 1px 2px 3px rgba(23,47,105,.16); }
+    .demand-value { padding: 4px 7px; border-radius: 99px; background: #edf4fb; color: var(--ink); font-size: .69rem; font-weight: 800; white-space: nowrap; }
     .demand-footnote { grid-column: 1 / -1; margin: -22px 0 0; color: #718198; font-size: .75rem; }
 
     .approach-section { background: #eaf3fa; }
@@ -145,52 +155,7 @@
     .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
 
 
-/* Footer Social Media Icons */
-.footer-social {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  width: min(1160px, calc(100% - 48px));
-  margin: 0 auto;
-}
 
-.footer-social a {
-  display: flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 50%;
-  background: rgba(255,255,255,.08);
-  transition: all .25s ease;
-}
-
-.footer-social a:hover {
-  background: #ffffff;
-  transform: translateY(-4px);
-}
-
-.footer-social img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  transition: filter .25s ease;
-}
-
-.footer-social a:hover img {
-  filter: none;
-}
-
-@media (max-width: 760px) {
-  .footer-social {
-    justify-content: flex-end;
-    width: calc(100% - 34px);
-    margin: 5px auto 0;
-  }
-}
 
     .footer { padding: 32px 0; background: var(--ink); color: #e0e9f8; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
@@ -248,7 +213,7 @@
       h1 { font-size: clamp(3rem, 13vw, 4.4rem); }
       .hero-visual { min-height: 285px; }
       .hero-orbit { width: 250px; }
-      .hero-orbit svg { width: 95px; height: 95px; }
+      .hero-orbit svg { width: min(84vw, 250px); height: auto; }
       .orbit-chip.one { top: 4px; right: 0; }
       .orbit-chip.two { bottom: 28px; left: 0; }
       .orbit-chip.three { right: 0; bottom: 0; }
@@ -338,7 +303,47 @@
         </div>
         <div class="hero-visual reveal" aria-hidden="true">
           <div class="hero-orbit">
-            <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 9 17 26v36l31 18 31-18V26L48 9Z"/><path d="m17 26 31 18 31-18M48 44v36M34 18l31 36M62 18 31 55"/></svg>
+            <svg viewBox="45 60 280 280" role="presentation" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pump-front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#b9d8ee"/></linearGradient>
+                <linearGradient id="pump-side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7aa6cb"/><stop offset="1" stop-color="#426e9e"/></linearGradient>
+                <linearGradient id="pump-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4f9bd0"/><stop offset="1" stop-color="#24489f"/></linearGradient>
+              </defs>
+              <ellipse cx="183" cy="307" rx="116" ry="25" fill="#31567f" opacity=".14"/>
+              <path d="m67 271 143-58 94 37-144 61-93-40Z" fill="#dbeaf5"/>
+              <path d="m67 271 93 40v15l-93-41v-14Z" fill="#8daec9"/>
+              <path d="m160 311 144-61v15l-144 61v-15Z" fill="#5b7fa2"/>
+              <path d="m114 253 106-45 54 22-108 46-52-23Z" fill="#244477"/>
+              <path d="m114 253 52 23v12l-52-23v-12Z" fill="#19386f"/>
+              <path d="m166 276 108-46v12l-108 46v-12Z" fill="#102d60"/>
+              <path d="m197 173 51-22 38 16v79l-51 22-38-16v-79Z" fill="url(#pump-side)" stroke="#345b83" stroke-width="2"/>
+              <path d="m197 173 51-22v75l-51 22v-75Z" fill="#8cb3d3"/>
+              <path d="m248 151 38 16v77l-38-18v-75Z" fill="#426e9e"/>
+              <path d="m206 184 35-15v47l-35 15v-47Z" fill="#16386e"/>
+              <path d="m211 190 25-11v30l-25 11v-30Z" fill="url(#pump-blue)"/>
+              <path d="m217 195 13-6v17l-13 6v-17Z" fill="#a9e3f5"/>
+              <path d="m143 116 38-17 42 18v87l-42 19-38-18v-89Z" fill="url(#pump-front)" stroke="#8ba9c3" stroke-width="2"/>
+              <path d="m181 99 42 18v87l-42-18V99Z" fill="url(#pump-side)"/>
+              <path d="m143 116 38-17v87l-38 18v-88Z" fill="#edf7fc"/>
+              <path d="m152 126 27-12v63l-27 12v-63Z" fill="#d2e7f4"/>
+              <path d="m181 114 28 12v61l-28-10v-63Z" fill="#779bb9"/>
+              <path d="m157 134 17-8v39l-17 8v-39Z" fill="url(#pump-blue)"/>
+              <circle cx="165.5" cy="153.5" r="13" fill="#eaf7fd" stroke="#6b94b8" stroke-width="2"/>
+              <path d="m165 154 6-7" stroke="#24489f" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="165" cy="154" r="2" fill="#24489f"/>
+              <path d="m152 209 29-13 29 12v16l-29 13-29-13v-15Z" fill="#f3f9fd" stroke="#91aec6" stroke-width="2"/>
+              <path d="m181 196 29 12v16l-29-13v-15Z" fill="#7ca0bd"/>
+              <path d="m152 209 29-13v16l-29 13v-16Z" fill="#dcecf6"/>
+              <path d="M164 114V88c0-7 6-13 13-13h35c8 0 14 6 14 14v18" fill="none" stroke="#24489f" stroke-width="8" stroke-linecap="round"/>
+              <path d="M164 111V87c0-6 5-10 11-10h35" fill="none" stroke="#8bd2ef" stroke-width="3" stroke-linecap="round"/>
+              <path d="M222 105V88c0-8 6-14 14-14h26" fill="none" stroke="#4d83b4" stroke-width="7" stroke-linecap="round"/>
+              <path d="M222 105V88c0-7 6-12 13-12h25" fill="none" stroke="#bce9f8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="m157 244 24 11 25-11M154 252l27 12 28-12" fill="none" stroke="#91b5d1" stroke-width="2"/>
+              <circle cx="151" cy="124" r="2.5" fill="#789bb8"/><circle cx="215" cy="124" r="2.5" fill="#789bb8"/>
+              <circle cx="151" cy="198" r="2.5" fill="#789bb8"/><circle cx="215" cy="198" r="2.5" fill="#789bb8"/>
+              <path d="M122 273v-12m103 3v-12m36-11v11" stroke="#d7e8f4" stroke-width="3" stroke-linecap="round"/>
+              <path d="m101 275 18 8m130-42 17 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </svg>
           </div>
           <div class="orbit-chip one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M5 19V9l7-5 7 5v10M9 19v-6h6v6"/></svg>Water treatment</div>
           <div class="orbit-chip two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21V10M12 14c-5 0-7-3-7-7 5 0 7 3 7 7Zm0-3c0-5 3-7 7-7 0 5-3 7-7 7Z"/></svg>Agriculture</div>
@@ -373,7 +378,9 @@
         </div>
         <div class="demand-visual">
           <div class="pie-scene">
+            <div class="fit-callout fit-callout-top" aria-hidden="true"><strong>PROCESS FIT</strong><span>Scale · duty · lifecycle</span></div>
             <div class="pie-chart" role="img" aria-label="Illustrative 3D pie chart of relative affordability fit, not market data: Pharmaceuticals and biotechnology 24 percent; oil, gas and petrochemicals 23 percent; chemical manufacturing 19 percent; power and energy 14 percent; large water utilities 12 percent; food and beverage 8 percent."></div>
+            <div class="fit-callout fit-callout-bottom" aria-hidden="true"><strong>VISUAL GUIDE</strong><span>Not a market forecast</span></div>
           </div>
           <ul class="demand-legend" aria-label="Illustrative relative affordability fit by industry">
             <li><span class="legend-swatch" style="--slice-color:#24489f"></span><span>Pharma &amp; biotech</span><span class="demand-value">24% relative fit</span></li>
